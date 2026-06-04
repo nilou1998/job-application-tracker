@@ -6,6 +6,8 @@ export type ApplicationStatus =
   | "rejected"
   | "accepted";
 
+export type StatusFilter = "all" | ApplicationStatus;
+
 export type Application = {
   id: string;
   userId?: string;
@@ -26,9 +28,14 @@ export type ApplicationFormData = {
   position: string;
   location: string;
   jobUrl: string;
+  salary?: number;
+  note?: string;
+  status: ApplicationStatus;
 };
 
 export type CreateApplicationData = Omit<
   Application,
   "id" | "createdAt" | "updatedAt"
 >;
+
+export type SortApplications = "newest" | "oldest";

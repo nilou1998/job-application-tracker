@@ -5,6 +5,7 @@ import type {
 } from "../types/application.types";
 import { createApplication } from "../api/applications.api";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { applicationKeys } from "../api/queryKeys";
 
 export default function CreateApplicationPage() {
   const {
@@ -18,7 +19,7 @@ export default function CreateApplicationPage() {
   const mutation = useMutation({
     mutationFn: createApplication,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["applications"] });
+      queryClient.invalidateQueries({ queryKey: applicationKeys.all });
     },
   });
 
@@ -29,7 +30,6 @@ export default function CreateApplicationPage() {
 
     const applicationData: CreateApplicationData = {
       ...data,
-      status: "applied",
       applicationDate,
     };
 
